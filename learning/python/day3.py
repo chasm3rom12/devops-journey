@@ -3,9 +3,32 @@ def percentage(part, total):
 		return 0
 	return part / total * 100
 
-status_codes = [200, 404, 500, 503, 200, 502, 302]
-#status_codes = []
-#status_codes.append(200)
+#status_codes = [200, 404, 500, 503, 200, 502, 302]
+status_codes = []
+file_path = "learning/python/status_codes.txt"
+
+try:
+	with open(file_path, encoding="utf-8") as file:
+		for line_number, line in enumerate(file, start=1):
+			line = line.strip()
+		
+			if not line:
+				continue
+
+			try:
+				status = int(line)
+			except ValueError:
+				print(f"Строка {line_number}: пропускаю нечиcловое значение")
+				continue
+		
+			if 100 <= status <= 599:
+				status_codes.append(status)
+			else:
+				print(f"Строка {line_number}: код вне диапазона 100-599")
+
+except FileNotFoundError:
+	print(f"Ошибка: файл не найден: {file_path}")
+	raise SystemExit(1)
 
 client_errors = 0
 server_errors = 0
