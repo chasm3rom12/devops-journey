@@ -53,16 +53,24 @@ def percentage(part, total):
 		return 0
 	return part / total * 100
 
-file_path = "learning/python/status_codes.txt"
-status_codes = load_status_codes(file_path)
+def main():
+	file_path = "learning/python/status_codes.txt"
+	status_codes = load_status_codes(file_path)
 
-informational, successful, redirects, client_errors, server_errors = count_statistics(status_codes)
-server_error_percent = percentage(server_errors, len(status_codes))
+	informational, successful, redirects, client_errors, server_errors = (
+		count_statistics(status_codes)
+	)
+	server_error_percent = percentage(server_errors, len(status_codes))
 
-print(f"Доля ошибок сервера: {server_error_percent:.1f}%")
-print(f"Всего ответов: {len(status_codes)}")
-print(f"Информационные ответы (1xx): {informational}")
-print(f"Успешно (2xx): {successful}")
-print(f"Перенаправления (3xx): {redirects}")
-print(f"Ошибок клиента (4xx): {client_errors}")
-print(f"Ошибок сервера (5xx): {server_errors}")
+	print(f"Доля ошибок сервера: {server_error_percent:.1f}%")
+	print(f"Всего ответов: {len(status_codes)}")
+	print(f"Информационные ответы (1xx): {informational}")
+	print(f"Успешно (2xx): {successful}")
+	print(f"Перенаправления (3xx): {redirects}")
+	print(f"Ошибок клиента (4xx): {client_errors}")
+	print(f"Ошибок сервера (5xx): {server_errors}")
+
+
+
+if __name__ == "__main__":
+	main()
