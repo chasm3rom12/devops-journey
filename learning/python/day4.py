@@ -14,17 +14,21 @@ def check_url(url):
 		return None, str(error.reason)
 
 
+def main():
+	url = input("URL своего сайта: ").strip()
+	status, error = check_url(url)
 
-url = input("URL своего сайта, например https://example.com/: ").strip()
-status, error = check_url(url)
+	if error is not None:
+		print(f"Не удалось проверить сейт: {error}")
+		raise SystemExit(1)
 
-if error is not None:
-	print(f"Не удалось проверить сейт: {error}")
-	raise SystemExit(1)
+	print(f"HTTP-код: {status}")
 
-print(f"HTTP-код: {status}")
+	if 200<= status <= 299:
+		print("Сайт ответил успешно")
+	else:
+		print("Сайт ответил, но статус требует внимания")
 
-if 200<= status <= 299:
-	print("Сайт ответил успешно")
-else:
-	print("Сайт ответил, но статус требует внимания")
+
+if __name__ == "__main__":
+	main()
