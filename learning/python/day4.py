@@ -2,9 +2,9 @@ from urllib.error import HTTPError, URLError
 from urllib.request import urlopen
 
 
-def check_url(url):
+def check_url(url, timeout=5):
 	try:
-		with urlopen(url, timeout=5) as response:
+		with urlopen(url, timeout=timeout) as response:
 			return response.status, None
 	except HTTPError as error:
 		# Сервер ответил, но код показывает ошибкуБ например 404 или 503.
