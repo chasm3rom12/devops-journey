@@ -68,7 +68,7 @@ class TestValidationConfig(unittest.TestCase):
 		self.assertEqual(error.exception.code, 1)
 		self.assertIn("некорректный JSON", output.getvalue())
 
-	def test_miising_config_file_exits_with_code_1(self):
+	def test_mising_config_file_exits_with_code_1(self):
 		with TemporaryDirectory() as temp_dir:
 			missing_path = Path(temp_dir) / "missing.json"
 			output = StringIO()
@@ -104,10 +104,15 @@ class TestValidationConfig(unittest.TestCase):
 		with patch("day5.load_config", return_value=config):
 			with patch("day5.check_url", return_value=(503, None)):
 				with redirect_stdout(output):
-					main()
+					with self.assertRaises(SystemExit) as error:
+						main()
 
+		self.assertEqual(error.exception.code, 1)
 		self.assertIn("HTTP-код: 503", output.getvalue())
-		self.assertIn("Сайт ответил, но статус требует внимания", output.getvalue())
+		self.assertIn(
+			"Сайт ответил, но статус требует внимания", 
+			output.getvalue(),
+		)
 
 	def test_main_exits_when_url_check_fails(self):
 		config = {"url": "https://example.test/", "timeout": 5}

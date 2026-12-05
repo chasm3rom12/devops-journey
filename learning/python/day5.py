@@ -54,6 +54,7 @@ def main():
 		print("Сайт ответил успешно")
 	else:
 		print("Сайт ответил, но статус требует внимания")
+		raise SystemExit(1)
 
 
 if __name__ == "__main__":
