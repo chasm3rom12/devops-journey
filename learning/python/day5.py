@@ -19,6 +19,9 @@ def load_config(file_path):
 
 
 def validate_config(config):
+	if not isinstance(config, dict):
+		raise ValueError("Корень JSON должен быть объектом")
+
 	url = config.get("url")
 	timeout = config.get("timeout")
 
