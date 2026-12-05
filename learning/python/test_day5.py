@@ -66,7 +66,18 @@ class TestValidationConfig(unittest.TestCase):
 
 		self.assertEqual(error.exception.code, 1)
 		self.assertIn("некорректный JSON", output.getvalue())
-		
+
+	def test_miising_config_file_exits_with_code_1(self):
+		with TemporaryDirectory() as temp_dir:
+			missing_path = Path(temp_dir) / "missing.json"
+			output = StringIO()
+
+			with redirect_stdout(output):
+				with self.assertRaises(SystemExit) as error:
+					load_config(missing_path)
+
+		self.assertEqual(error.exception.code, 1)
+		self.assertIn("файл не найден", output.getvalue())
 
 
 if __name__ == "__main__":
