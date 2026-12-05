@@ -123,6 +123,20 @@ class TestValidationConfig(unittest.TestCase):
 		self.assertIn("timed out", output.getvalue())
 		self.assertNotIn("HTTP-код:", output.getvalue())
 
+	def test_main_rejects_invalid_config_without_http_request(self):
+		config = {"url": "https://example.test/", "timeout": 0}
+		output = StringIO()
+
+		with patch("day5.load_config", return_value=config):
+			with patch("day5.check_url") as mock_check_url:
+				with redirect_stdout(output):
+					with self.assertRaises(SystemExit) as error:
+						main()
+
+		self.assertEqual(error.exception.code, 1)
+		self.assertIn("Ошибка конфигурации", output.getvalue())
+		mock_check_url.assert_not_called()
+
 
 
 if __name__ == "__main__":
