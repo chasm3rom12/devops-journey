@@ -50,6 +50,10 @@ def main():
 		raise SystemExit(1)
 
 	print(f"HTTP-код: {status}")
+	if 200 <= status <= 299:
+		print("Сайт ответил успешно")
+	else:
+		print("Сайт ответил, но статус требует внимания")
 
 
 if __name__ == "__main__":

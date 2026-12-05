@@ -1,11 +1,12 @@
 import unittest
 
+from unittest.mock import patch
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from day5 import load_config, validate_config
+from day5 import load_config, main, validate_config
 
 
 class TestValidationConfig(unittest.TestCase):
@@ -78,6 +79,23 @@ class TestValidationConfig(unittest.TestCase):
 
 		self.assertEqual(error.exception.code, 1)
 		self.assertIn("файл не найден", output.getvalue())
+
+	def test_main_prints_successful_http_status(self):
+		config = {"url": "https://example.test/", "timeout": 5}
+		output = StringIO()
+
+		with patch("day5.load_config", return_value=config) as mock_load_config:
+			with patch("day5.check_url", return_value=(200, None)) as mock_check_url:
+				with redirect_stdout(output):
+					main()
+
+		self.assertIn("HTTP-код: 200", output.getvalue())
+		self.assertIn("Сайт ответил успешно", output.getvalue())
+		mock_load_config.assert_called_once()
+		mock_check_url.assert_called_once_with(
+			"https://example.test/",
+			timeout=5,
+		)
 
 
 if __name__ == "__main__":
