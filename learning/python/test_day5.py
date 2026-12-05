@@ -97,6 +97,33 @@ class TestValidationConfig(unittest.TestCase):
 			timeout=5,
 		)
 
+	def test_main_reports_http_error_status(self):
+		config = {"url": "https://example.test/", "timeout": 5}
+		output = StringIO()
+
+		with patch("day5.load_config", return_value=config):
+			with patch("day5.check_url", return_value=(503, None)):
+				with redirect_stdout(output):
+					main()
+
+		self.assertIn("HTTP-код: 503", output.getvalue())
+		self.assertIn("Сайт ответил, но статус требует внимания", output.getvalue())
+
+	def test_main_exits_when_url_check_fails(self):
+		config = {"url": "https://example.test/", "timeout": 5}
+		output = StringIO()
+
+		with patch("day5.load_config", return_value=config):
+			with patch("day5.check_url", return_value=(None, "timed out")):
+				with redirect_stdout(output):
+					with self.assertRaises(SystemExit) as error:
+						main()
+
+		self.assertEqual(error.exception.code, 1)
+		self.assertIn("timed out", output.getvalue())
+		self.assertNotIn("HTTP-код:", output.getvalue())
+
+
 
 if __name__ == "__main__":
 	unittest.main()
