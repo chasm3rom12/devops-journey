@@ -87,8 +87,9 @@ class TestValidationConfig(unittest.TestCase):
 		with patch("day5.load_config", return_value=config) as mock_load_config:
 			with patch("day5.check_url", return_value=(200, None)) as mock_check_url:
 				with redirect_stdout(output):
-					main()
+					result = main()
 
+		self.assertIsNone(result)
 		self.assertIn("HTTP-код: 200", output.getvalue())
 		self.assertIn("Сайт ответил успешно", output.getvalue())
 		mock_load_config.assert_called_once()
