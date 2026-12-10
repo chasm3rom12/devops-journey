@@ -9,6 +9,16 @@ from day5 import CONFIG_PATH, load_config, validate_config
 logger = logging.getLogger(__name__)
 
 
+def positive_int(value):
+	try:
+		number = int(value)
+	except ValueError:
+		raise argparse.ArgumentTypeError("нужно указать целое число")
+
+	if number <= 0:
+		raise argparse.ArgumentTypeError("число должно быть больше нуля")
+
+	return number
 
 def parse_args(argv=None):
 	parser = argparse.ArgumentParser(
@@ -21,7 +31,7 @@ def parse_args(argv=None):
 	)
 	parser.add_argument(
 		"--timeout",
-		type=int,
+		type=positive_int,
 		default=None,
 		help="таймаут HTTP-запроса в секундах (по умолчанию: значение из конфига)",
 	)

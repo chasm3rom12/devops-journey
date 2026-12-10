@@ -1,8 +1,9 @@
 import unittest
 
-from unittest.mock import patch 
+from unittest.mock import patch
+from argparse import ArgumentTypeError
 
-from day7 import CONFIG_PATH, main, parse_args
+from day7 import CONFIG_PATH, main, parse_args, positive_int
 
 
 
@@ -39,6 +40,28 @@ class TestParseArgs(unittest.TestCase):
 			"https://example.test/",
 			timeout=10,
 		)
+
+	def test_positive_int_accepts_positive_number(self):
+		result = positive_int("10")
+
+
+		self.assertEqual(result, 10)
+		self.assertIs(type(result), int)
+
+	def test_positive_int_rejects_zero(self):
+		with self.assertRaises(ArgumentTypeError):
+			positive_int("0")
+
+
+	def test_positive_int_rejects_negative_number(self):
+		with self.assertRaises(ArgumentTypeError):
+			positive_int("-3")
+
+
+	def test_positive_int_rejects_text(self):
+		with self.assertRaises(ArgumentTypeError):
+			positive_int("abc")
+
 
 
 
