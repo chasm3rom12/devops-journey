@@ -35,17 +35,24 @@ def parse_args(argv=None):
 		default=None,
 		help="таймаут HTTP-запроса в секундах (по умолчанию: значение из конфига)",
 	)
+	parser.add_argument(
+		"--log-level",
+		choices=("DEBUG", "INFO", "WARNING", "ERROR"),
+		default="INFO",
+		help="уровень журналирования (по умолчанию: INFO)",
+	)
 	return parser.parse_args(argv)
 
 
 
 def main(argv=None):
+	args = parse_args(argv)
+
 	logging.basicConfig(
-		level=logging.INFO,
+		level=getattr(logging, args.log_level),
 		format="%(asctime)s %(levelname)s %(message)s",
 	)
 
-	args = parse_args(argv)
 	config = load_config(CONFIG_PATH)
 	if args.timeout is not None:
 		config["timeout"] = args.timeout
@@ -56,6 +63,7 @@ def main(argv=None):
 		logger.error("Ошибка конфигурации: %s", error)
 		raise SystemExit(1)
 
+	logger.debug("Начинаю HTTP-проверку; таймаут: %s сек.", timeout)
 	status, error = check_url(url, timeout=timeout)
 
 	if error is not None:

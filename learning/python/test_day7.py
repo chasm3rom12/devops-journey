@@ -2,6 +2,8 @@ import unittest
 
 from unittest.mock import patch
 from argparse import ArgumentTypeError
+from contextlib import redirect_stderr
+from io import StringIO
 
 from day7 import CONFIG_PATH, main, parse_args, positive_int
 
@@ -62,6 +64,63 @@ class TestParseArgs(unittest.TestCase):
 		with self.assertRaises(ArgumentTypeError):
 			positive_int("abc")
 
+	def test_parse_args_rejects_zero_timeout(self):
+		error_output = StringIO()
+
+		with redirect_stderr(error_output):
+			with self.assertRaises(SystemExit) as error:
+				parse_args(["--timeout", "0"])
+
+		self.assertEqual(error.exception.code, 2)
+		self.assertIn(
+			"число должно быть больше нуля",
+			error_output.getvalue(),
+		)
+
+	def test_parse_args_rejects_text_timeout(self):
+		error_output = StringIO()
+
+		with redirect_stderr(error_output):
+			with self.assertRaises(SystemExit) as error:
+				parse_args(["--timeout", "abc"])
+
+		self.assertEqual(error.exception.code, 2)
+		self.assertIn("нужно указать целое число", error_output.getvalue())
+
+	def test_default_log_level_is_info(self):
+		args = parse_args([])
+
+		self.assertEqual(args.log_level, "INFO")
+
+
+	def test_debug_log_level_is_accepted(self):
+		args = parse_args(["--log-level", "DEBUG"])
+
+		self.assertEqual(args.log_level, "DEBUG")
+
+
+	def test_unknown_log_level_is_rejected(self):
+		error_output = StringIO()
+
+		with redirect_stderr(error_output):
+			with self.assertRaises(SystemExit) as error:
+				parse_args(["--log-level", "TRACE"])
+
+		self.assertEqual(error.exception.code, 2)
+		self.assertIn("TRACE", error_output.getvalue())
+
+	def test_main_debug_level_emits_debug_messages(self):
+		config = {"url": "https://example.test/", "timeout": 5}
+
+		with patch("day7.load_config", return_value=config):
+			with patch("day7.check_url", return_value=(200, None)):
+				with self.assertLogs("day7", level="DEBUG") as logs:
+					main(["--log-level", "DEBUG"])
+
+		self.assertTrue(
+			any("DEBUG" in message and "Начинаю HTTP-проверку" in message
+				for message in logs.output)
+		)
 
 
 
