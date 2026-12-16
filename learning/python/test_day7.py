@@ -1,9 +1,13 @@
 import unittest
+import subprocess
+import sys
 
 from unittest.mock import patch
 from argparse import ArgumentTypeError
 from contextlib import redirect_stderr
 from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from day7 import CONFIG_PATH, main, parse_args, positive_int
 
@@ -121,6 +125,61 @@ class TestParseArgs(unittest.TestCase):
 			any("DEBUG" in message and "Начинаю HTTP-проверку" in message
 				for message in logs.output)
 		)
+
+
+class TestCliProcess(unittest.TestCase):
+	def test_help_exits_successfully(self):
+		script_path = Path(__file__).with_name("day7.py")
+
+		result = subprocess.run(
+			[sys.executable, str(script_path), "--help"],
+			capture_output=True,
+			text=True,
+			timeout=10,
+		)
+
+		self.assertEqual(result.returncode, 0)
+		self.assertIn("--config", result.stdout)
+		self.assertIn("--timeout", result.stdout)
+		self.assertIn("--log-level", result.stdout)
+
+	def test_invalid_timeout_exits_with_code_2(self):
+		script_path = Path(__file__).with_name("day7.py")
+
+		result = subprocess.run(
+			[sys.executable, str(script_path), "--timeout", "0"],
+			capture_output=True,
+			text=True,
+			timeout=10,
+		)
+
+		self.assertEqual(result.returncode, 2)
+		self.assertIn(
+			"число должно быть больше нуля",
+			result.stderr,
+		)
+
+	def test_missing_config__exits_with_code_1(self):
+		script_path = Path(__file__).with_name("day7.py")
+
+		with TemporaryDirectory() as temp_dir:
+			missing_config = Path(temp_dir) / "missing.json"
+
+			result = subprocess.run(
+				[
+					sys.executable, 
+					str(script_path), 
+					"--config", 
+					str(missing_config),
+				],
+				capture_output=True,
+				text=True,
+				timeout=10,
+			)
+
+		self.assertEqual(result.returncode, 1)
+		self.assertIn("файл не найден",	result.stdout)
+
 
 
 

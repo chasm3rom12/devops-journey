@@ -53,7 +53,7 @@ def main(argv=None):
 		format="%(asctime)s %(levelname)s %(message)s",
 	)
 
-	config = load_config(CONFIG_PATH)
+	config = load_config(args.config)
 	if args.timeout is not None:
 		config["timeout"] = args.timeout
 
