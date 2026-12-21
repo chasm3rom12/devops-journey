@@ -17,3 +17,5 @@ __pycache__/
 
 # private notes
 /notes/week-0-private.md
+
+/docker/python-health/.env
