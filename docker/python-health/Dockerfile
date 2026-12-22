@@ -1,4 +1,8 @@
 FROM python:3.12-slim
+LABEL org.opencontainers.image.title="python-health"
+LABEL org.opencontainers.image.version="0.1.0"
+LABEL org.opencontainers.image.description="Учебное Python health-check приложение"
+
 
 WORKDIR /app
 
