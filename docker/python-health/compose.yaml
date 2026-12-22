@@ -1,5 +1,6 @@
 services:
   app:
+    image: python-health-app:0.1.0
     build: .
     ports:
       - "127.0.0.1:8086:8000"
