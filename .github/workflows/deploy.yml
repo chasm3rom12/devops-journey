@@ -6,15 +6,10 @@ on:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
       - name: Deploy to Beelink
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.SERVER_IP }}
-          username: roman
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          script: |
-            cd ~/docker-lab/python-health
-            docker compose pull
-            docker compose up -d
+        run: |
+          cd ~/docker-lab/python-health
+          docker compose pull
+          docker compose up -d
