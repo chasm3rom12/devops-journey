@@ -19,10 +19,12 @@ jobs:
         if: github.ref == 'refs/heads/dev'
         run: |
           cd docker/python-health
+          echo "${{ secrets.ENV_FILE }}" > .env
           docker compose -f compose-dev.yaml up --build -d
 
       - name: Deploy Prod
         if: github.ref == 'refs/heads/main'
         run: |
           cd docker/python-health
+          echo "${{ secrets.ENV_FILE }}" > .env
           docker compose -f compose-prod.yaml up --build -d
