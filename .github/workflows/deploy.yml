@@ -13,7 +13,7 @@ jobs:
 
       - name: Run Tests
         run: |
-          python3 -m unittest discover -s docker/python-health/learning/python -p 'test_*.py'
+          python3 -m unittest discover -s learning/python -p 'test_*.py'
 
       - name: Deploy Dev
         if: github.ref == 'refs/heads/dev'
