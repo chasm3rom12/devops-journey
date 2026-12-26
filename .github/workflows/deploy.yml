@@ -15,16 +15,9 @@ jobs:
         run: |
           python3 -m unittest discover -s learning/python -p 'test_*.py'
 
-      - name: Deploy Dev
-        # if: github.ref == 'refs/heads/dev'
+      - name: Deploy
         run: |
+          echo "Запускаю деплой..."
           cd docker/python-health
-          echo "${{ secrets.ENV_FILE }}" > .env
-          docker compose -f compose-dev.yaml up --build -d
-
-      - name: Deploy Prod
-        if: github.ref == 'refs/heads/main'
-        run: |
-          cd docker/python-health
-          echo "${{ secrets.ENV_FILE }}" > .env
-          docker compose -f compose-prod.yaml up --build -d
+          docker compose up --build -d
+          docker compose ps
