@@ -19,3 +19,4 @@ __pycache__/
 /notes/week-0-private.md
 
 /docker/python-health/.env
+actions-runner/

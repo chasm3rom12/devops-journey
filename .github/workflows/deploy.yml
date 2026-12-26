@@ -2,14 +2,35 @@ name: Deploy
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "dev" ]
 
 jobs:
   deploy:
     runs-on: self-hosted
     steps:
-      - name: Deploy to Beelink
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run Tests
+        run: python3 -m unittest discover -s learning/python -p 'test_*.py'
+
+      - name: Create .env
         run: |
-          cd ~/docker-lab/python-health
-          docker compose pull
-          docker compose up -d
+          cd docker/python-health
+          echo "POSTGRES_DB=${{ secrets.DB_NAME }}" > .env
+          echo "POSTGRES_USER=${{ secrets.DB_USER }}" >> .env
+          echo "POSTGRES_PASSWORD=${{ secrets.DB_PASSWORD }}" >> .env
+
+      - name: Deploy Dev
+        if: github.ref == 'refs/heads/dev'
+        run: |
+          cd docker/python-health
+          docker compose -f compose-dev.yaml up --build -d
+          docker compose -f compose-dev.yaml ps
+
+      - name: Deploy Prod
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cd docker/python-health
+          docker compose -f compose-prod.yaml up --build -d
+          docker compose -f compose-prod.yaml ps
