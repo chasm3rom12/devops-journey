@@ -18,6 +18,6 @@ jobs:
       - name: Deploy
         run: |
           cd docker/python-health
-          echo "{{ secrets.ENV_FILE }}" > .env
+          echo "${{ secrets.ENV_FILE }}" > .env
           docker compose up --build -d
           docker compose ps
