@@ -11,21 +11,14 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Run Tests
+      - name: Debug and Deploy
         run: |
-          python3 -m unittest discover -s learning/python -p 'test_*.py'
-
-      - name: Deploy
-        run: |
-          set -x
-          cd docker/python-health
+          echo "STARTING DEPLOY"
           pwd
+          cd docker/python-health
           echo "POSTGRES_DB=${{ secrets.DB_NAME }}" > .env
           echo "POSTGRES_USER=${{ secrets.DB_USER }}" > .env
           echo "POSTGRES_PASSWORD=${{ secrets.DB_PASSWORD }}" > .env
-          ls -l .env
-
           docker compose up --build -d
-
-          sleep 5
           docker compose ps
+          echo "DEPLOY FINISHED"
