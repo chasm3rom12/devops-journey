@@ -16,7 +16,7 @@ jobs:
           python3 -m unittest discover -s learning/python -p 'test_*.py'
 
       - name: Deploy Dev
-        if: github.ref == 'refs/heads/dev'
+        # if: github.ref == 'refs/heads/dev'
         run: |
           cd docker/python-health
           echo "${{ secrets.ENV_FILE }}" > .env
