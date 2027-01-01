@@ -8,12 +8,10 @@ pipeline {
 					withCredentials([usernamePassword(credentialsId: 'github-registry-token',
 							usernameVariable: 'GH_USER',
 							passwordVariable: 'GH_TOKEN')]) {
-						sh '''
-							echo $GH_TOKEN | docker login ghcr.io -u $GH_USER --password-stdin
-							// Собираем с тегом GHCR (имя должно быть: ghcr.io/ник/репозиторий:тег)
-							docker build -t ghcr.io/chasm3rom12/python-health:latest .
-							docker push ghcr.io/chasm3rom12/python-health:latest
-						'''
+						sh 'echo $GH_TOKEN | docker login ghcr.io -u $GH_USER --password-stdin'
+						// Собираем с тегом GHCR (имя должно быть: ghcr.io/ник/репозиторий:тег)
+						sh 'docker build -t ghcr.io/chasm3rom12/python-health:latest .'
+						sh 'docker push ghcr.io/chasm3rom12/python-health:latest'
 					}
 				}
 			}
