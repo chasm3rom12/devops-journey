@@ -13,6 +13,7 @@ pipeline {
 							// Собираем с тегом GHCR (имя должно быть: ghcr.io/ник/репозиторий:тег)
 							docker build -t ghcr.io/chasm3rom12/python-health:latest .
 							docker push ghcr.io/chasm3rom12/python-health:latest
+						'''
 					}
 				}
 			}
