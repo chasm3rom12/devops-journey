@@ -1,11 +1,16 @@
 pipeline {
 	agent any
 	stages {
-		stage('Build Image') {
+		stage('Build and Push') {
 			steps {
-				// Переходим в папку с проектом и собираем
 				dir('docker/python-health') {
-					sh 'docker build -t python-health-jenkins:latest .'
+					script {
+						docker.withRegistry('https://ghcr.io', 'github-registry-token') {
+							// Собираем с тегом GHCR (имя должно быть: ghcr.io/ник/репозиторий:тег)
+							sh 'docker build -t ghcr.io/chasm3rom12/python-health:latest .'
+							sh 'docker push ghcr.io/chasm3rom12/python-health:latest'
+						}
+					}
 				}
 			}
 		}
