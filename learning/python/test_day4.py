@@ -44,8 +44,8 @@ class TestCheckUrl(unittest.TestCase):
 			(None, "DNS lookup failed"),
 		)
 
-def test_this_will_fail(self):
-	self.assertEqual(1, 2)
+	def test_this_will_fail(self):
+		self.assertEqual(1, 2)
 
 if __name__ == "__main__":
 	unittest.main()
