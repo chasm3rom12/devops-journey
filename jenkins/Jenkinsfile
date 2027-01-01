@@ -1,10 +1,12 @@
 pipeline {
 	agent any
 	stages {
-		stage('Build') {
+		stage('Build Image') {
 			steps {
-				echo 'Сборка проекта из Jenkinsfile...'
-				sh 'docker --version'
+				// Переходим в папку с проектом и собираем
+				dir('docker/python-health') {
+					sh 'docker build -t python-health-jenkins:latest .'
+				}
 			}
 		}
 	}
