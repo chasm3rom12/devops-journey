@@ -1,15 +1,13 @@
-data "yandex_compute_image" "ubuntu_image" {
-	family = "ubuntu-2404-lts"
-}
-
 resource "yandex_compute_instance" "vm-1" {
 	name		= "terraform-vm"
 	platform_id	= "standard-v3"
 	zone		= "ru-central1-a"
 
+	allow_stopping_for_update = true
+
 	resources {
-		cores	= 2
-		memory	= 2
+		cores	= var.vm_cores
+		memory	= var.vm_memory
 	}
 
 	boot_disk {

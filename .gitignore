@@ -6,6 +6,10 @@ sa-key.json
 .terraform/
 terraform.tfstate*
 terraform.tfvars
+*.tfstate
+*.tfstate.*
+*.tfvars
+.terraform.lock.hcl
 # python
 __pycache__/
 *.pyc
